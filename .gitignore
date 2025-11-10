@@ -1,0 +1,32 @@
+# Ignorar imágenes
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+
+# Ignorar datasets y resultados
+data/
+outputs/
+processed/
+preview/
+temp_eval/
+models/*/samples/
+models/*/ckpts/
+
+# Ignorar entornos virtuales
+.venv/
+venv/
+env/
+underwater/
+
+# Ignorar cachés y archivos temporales
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+
+# Ignorar configuraciones locales
+.vscode/
