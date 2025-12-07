@@ -11,6 +11,7 @@ data/
 outputs/
 processed/
 preview/
+models/
 temp_eval/
 models/*/samples/
 models/*/ckpts/
@@ -30,3 +31,10 @@ __pycache__/
 
 # Ignorar configuraciones locales
 .vscode/
+
+
+scripts/*
+!scripts/train_GAN.py
+!scripts/dataset_loader.py
+!scripts/genVisual.py
+!scripts/evalModel.py
