@@ -1,27 +1,27 @@
-# 🌊 Underwater Image Enhancement — GAN vs CNN Comparative Study
+# 🌊 Underwater Image Enhancement — GAN vs. CNN Comparative Study
 
-Este repositorio contiene el código, modelos y scripts desarrollados para la **comparativa experimental de arquitecturas de mejora de imágenes submarinas**, incluyendo redes **Generativas Adversarias (GANs)** y **redes basadas en CNNs**.  
-El trabajo forma parte de un proyecto de investigación orientado a analizar el rendimiento, estabilidad y realismo visual de diferentes enfoques de *Underwater Image Enhancement (UIE)*.
-
----
-
-## 📘 Descripción general
-
-El objetivo del proyecto es evaluar de manera controlada cinco arquitecturas representativas:
-
-| Tipo | Modelo | Descripción breve |
-|------|---------|------------------|
-| **GAN** | **FUnIE-GAN** | Red U-Net con discriminador tipo PatchGAN, orientada a la mejora rápida de imágenes submarinas. |
-| **GAN** | **Ucolor** | Modelo con atención de color y arquitectura encoder–decoder mejorada. |
-| **GAN** | **PUGAN** | GAN perceptual con refinamiento progresivo y pérdida basada en VGG19. |
-| **CNN** | **U-Trans** | Arquitectura híbrida CNN + Transformer, con aprendizaje supervisado. |
-| **CNN** | **WaterNet** | Modelo auto-supervisado que fusiona múltiples correcciones internas (WB, GC, HE). |
-
-Cada modelo fue entrenado sobre un conjunto unificado de datos denominado **MIXED_512**, derivado de las bases **EUVP** y **UIEB**, con estructura pareada (*input / target*) y resolución homogénea de **512×512 píxeles**.
+This repository contains the code, models, and scripts developed for an experimental comparison of underwater image enhancement architectures, including Generative Adversarial Networks (GANs) and CNN-based models.  
+The project evaluates performance, stability, and visual quality across different Underwater Image Enhancement (UIE) approaches.
 
 ---
 
-## 🧩 Estructura del proyecto
+## 📘 Overview
+
+The study compares five representative architectures:
+
+| Type | Model | Description |
+|------|--------|-------------|
+| GAN | FUnIE-GAN | U-Net generator with PatchGAN discriminator for fast underwater enhancement. |
+| GAN | Ucolor | Encoder–decoder architecture with enhanced color attention. |
+| GAN | PUGAN | Perceptual GAN with progressive refinement and VGG19-based perceptual loss. |
+| CNN | U-Trans | Hybrid CNN + Transformer architecture for supervised enhancement. |
+| CNN | WaterNet | Self-supervised model combining multiple internal corrections (WB, GC, HE). |
+
+All models were trained on a unified dataset, **MIXED_512**, derived from EUVP and UIEB with paired input/target images resized to **512×512**.
+
+---
+
+## 🧩 Project Structure
 
 ```
 UnderwaterEnhancement/
@@ -33,7 +33,7 @@ UnderwaterEnhancement/
 │   │   │   ├── val/
 │   │   │   └── test/
 │   │
-│   └── raw/  → Datasets originales (EUVP, UIEB, RUIE)
+│   └── raw/
 │
 ├── models/
 │   ├── funie_gan.py
@@ -65,16 +65,15 @@ UnderwaterEnhancement/
 
 ---
 
-## ⚙️ Instalación y entorno
+## ⚙️ Setup and Installation
 
-### 1️⃣ Requisitos
+### Requirements
+- Python 3.10+
+- CUDA 12.0+ (optional but recommended)
+- PyTorch 2.1+
+- Anaconda/Miniconda recommended
 
-- **Python 3.10+**
-- **CUDA 12.0+** (opcional, pero recomendado)
-- **PyTorch 2.1+**
-- Anaconda / Miniconda (para crear el entorno virtual)
-
-### 2️⃣ Instalación de dependencias
+### Installation
 
 ```bash
 conda create -n underwater python=3.10
@@ -82,115 +81,93 @@ conda activate underwater
 pip install -r requirements.txt
 ```
 
-### 3️⃣ Comprobación de GPU
+Check GPU availability:
+
 ```bash
 nvidia-smi
 ```
 
 ---
 
-## 🚀 Entrenamiento de modelos
+## 🚀 Training the Models
 
-### 🔹 FUnIE-GAN / Ucolor / PUGAN
+### GAN-based models
 ```bash
 python -m scripts.train_funiegan
 python -m scripts.train_ucolor
 python -m scripts.train_pugan
 ```
 
-### 🔹 U-Trans (CNN + Transformer)
+### CNN + Transformer model
 ```bash
 python -m scripts.train_utrans
 ```
 
-### 🔹 WaterNet (Auto-supervisado)
+### Self-supervised model (WaterNet)
 ```bash
 python -m scripts.train_waternet
 ```
 
-Cada script guarda automáticamente:
-- Checkpoints (`ckpts/best.pt`)
-- Logs de entrenamiento
-- Ejemplos visuales (`samples/epoch_XX.png`)
+Each script automatically saves:
+- Model checkpoints (`ckpts/best.pt`)
+- Training logs
+- Sample outputs (`samples/epoch_xx.png`)
 
 ---
 
-## 📈 Evaluación de resultados
+## 📈 Evaluation
 
-Los modelos se evalúan mediante tres métricas principales:
+All models were evaluated using:
 
-- **PSNR (Peak Signal-to-Noise Ratio)**  
-- **SSIM (Structural Similarity Index)**  
-- **LPIPS (Learned Perceptual Image Patch Similarity)**  
+- **PSNR** (Peak Signal-to-Noise Ratio)
+- **SSIM** (Structural Similarity Index)
+- **LPIPS** (Perceptual similarity)
 
-Ejemplo de ejecución:
+Run evaluation:
+
 ```bash
 python -m scripts.eval_paired_metrics
 ```
 
-Los resultados se guardan automáticamente en:
+Results are stored in:
+
 ```
-outputs/eval_<modelo>_MIXED_Test_512/metrics_MIXED_512.csv
+outputs/eval_<model>_MIXED_Test_512/metrics_MIXED_512.csv
 ```
 
 ---
 
-## 💻 Entorno de ejecución
+## 💻 Experimental Environment
 
-Los experimentos se realizaron en un **Acer Nitro AN515-58**, con las siguientes especificaciones:
+The experiments were executed on:
 
-| Componente | Especificación |
-|-------------|----------------|
-| **CPU** | Intel® Core™ i5-12450H (8 núcleos, 12 hilos, 2.5–4.4 GHz) |
-| **GPU** | NVIDIA GeForce RTX™ 4060 (8 GB GDDR6, CUDA 12.0) |
-| **RAM** | 16 GB DDR5 |
-| **OS** | Windows 11 Home (64 bits) |
-| **Frameworks** | PyTorch 2.1, torchvision 0.16, CUDA 12.0 |
-
----
-
-## 🧠 Estructura experimental
-
-El flujo de trabajo general seguido en la comparativa fue:
-
-1. **Preprocesamiento de datos**  
-   - Normalización y redimensionado (256×256 → 512×512)  
-   - Estructura pareada `input / target`
-
-2. **Entrenamiento supervisado (GANs y CNNs)**  
-   - Control de pérdidas (L1, perceptual, adversarial)  
-   - Checkpoints automáticos y early stopping
-
-3. **Evaluación cuantitativa y visual**  
-   - Métricas: PSNR, SSIM, LPIPS  
-   - Comparativas por subdataset: EUVP-dark, EUVP-scenes, UIEB
-
-4. **Análisis comparativo**  
-   - Eficiencia de entrenamiento  
-   - Calidad perceptual y generalización
+| Component | Specification |
+|----------|--------------|
+| CPU | Intel Core i5-12450H |
+| GPU | NVIDIA RTX 4060 (8 GB GDDR6, CUDA 12.0) |
+| RAM | 16 GB DDR5 |
+| OS | Windows 11 (64-bit) |
+| Frameworks | PyTorch 2.1, torchvision 0.16 |
 
 ---
 
-## 📚 Referencias
+## 🧠 Experimental Workflow
 
-- Anwar, S., Li, C., & Porikli, F. (2020). *Deep Underwater Image Enhancement*.  
-  Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
+1. **Dataset preprocessing**  
+   - Normalization + resizing to 512×512  
+   - Paired structure: input → target  
 
-- Li, C., Guo, J., Guo, C., et al. (2021). *Underwater Image Enhancement via Medium Transmission-Guided Multi-Color Space Embedding*. IEEE TIP.
+2. **Supervised training**  
+   - Losses: L1, perceptual, adversarial  
+   - Automatic checkpointing and early stopping  
 
-- Isola, P., Zhu, J. Y., Zhou, T., & Efros, A. A. (2017). *Image-to-Image Translation with Conditional Adversarial Networks*. CVPR.
+3. **Quantitative evaluation**  
+   - PSNR, SSIM, LPIPS  
+   - Comparison across EUVP-dark, EUVP-scenes, UIEB subsets  
+
+4. **Comparative analysis**  
+   - Training efficiency  
+   - Perceptual quality  
+   - Generalization behavior  
 
 ---
-
-## 👨‍💻 Autor
-
-**Paolo R. Stocchetti**  
-Universidad [Nombre de la Universidad]  
-Proyecto de Fin de Máster — *Comparativa de modelos de mejora de imágenes submarinas*  
-2025
-
----
-
-## 🧾 Licencia
-
-Este proyecto se distribuye bajo licencia **MIT**, permitiendo su libre uso, modificación y redistribución con fines académicos y de investigación.
